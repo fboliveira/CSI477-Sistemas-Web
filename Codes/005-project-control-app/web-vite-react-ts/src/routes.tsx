@@ -4,6 +4,9 @@ import ListProjects from "./pages/ListProjects"
 import CreateProject from "./pages/CreateProject"
 import UpdateProject from "./pages/UpdateProject"
 import DeleteProject from "./pages/DeleteProject"
+import ListTasks from "./pages/tasks/ListTasks"
+import CreateTask from "./pages/tasks/CreateTask"
+import UpdateTask from "./pages/tasks/UpdateTask"
 
 const AppRoutes = () => {
 
@@ -34,6 +37,21 @@ const AppRoutes = () => {
                 <Route 
                     path="/projects/:id/delete"
                     element={<DeleteProject />}
+                />
+
+                <Route
+                    path="/tasks"
+                    element={<ListTasks />}
+                />
+
+                <Route
+                    path="/tasks/create"
+                    element={<CreateTask />}
+                />
+
+                <Route
+                    path="/tasks/:id"
+                    element={<UpdateTask />}
                 />
 
             </Routes>

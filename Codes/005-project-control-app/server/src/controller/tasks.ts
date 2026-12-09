@@ -28,9 +28,25 @@ export default class TaskController {
 
     }
 
-    // TODO
     async getById(request : Request, response : Response) {
-        
+        try {
+        const { id } = request.params;
+        const task = await prisma.task.findFirstOrThrow({
+            where: {
+                id: parseInt(id as string),
+            },
+            include: {
+                project: true,
+            },
+        });
+
+        return response.json(task);
+        } catch (error) {
+        return response.status(400).json({
+            message: "Invalid Id.",
+            error,
+        });
+        }   
     }    
 
     // TODO
@@ -146,8 +162,34 @@ export default class TaskController {
 
     }
 
-    // TODO
-    async updateStatus(request : Request, response : Response) {
-        // Undone -> done -> undone
+async updateStatus(request : Request, response : Response) {
+    try {
+      const { id } = request.body;
+      console.log(id);
+      const task = await prisma.task.findFirstOrThrow({
+        where: {
+          id: parseInt(id),
+        }
+      });
+
+      task.done = !task.done;
+
+      const updatedTask = await prisma.task.update({
+        where: {
+          id: parseInt(id),
+        },
+        data: {
+          done: task.done,
+        },
+      });
+
+      return response.json(updatedTask);
+    } catch (error) {
+      console.error(error);
+      return response.status(400).json({
+        message: "Invalid Id.",
+        error,
+      });
     }
+  }
 }
